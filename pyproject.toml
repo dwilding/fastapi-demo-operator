@@ -100,4 +100,4 @@ skip = "build,lib,venv,icon.svg,.tox,.git,.mypy_cache,.ruff_cache,.coverage"
 include = ["src", "tests"]
 
 [tool.uv.sources]
-jubilant-prewire = { git = "https://github.com/dwilding/jubilant-prewire", rev = "1d00861" }
+jubilant-prewire = { git = "https://github.com/dwilding/jubilant-prewire", rev = "8f334bd" }
