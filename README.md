@@ -9,4 +9,4 @@ The charm's integration tests extend the *zero to hero* charm:
 
 The charm's CI workflows are based on [How to set up continuous integration for a charm](https://canonical.com/juju/docs/ops/latest/howto/set-up-continuous-integration-for-a-charm/). 
 
-There's an extra workflow that uses [jjx](https://github.com/dwilding/jjx) to simulate the charm's integration tests, which is about 70% faster than the workflow that runs the integration tests against Juju.
+There's an extra workflow that uses [jjx](https://github.com/dwilding/jjx) to simulate the charm's integration tests, which runs in a fraction of the time of the real Juju integration tests.
