@@ -36,7 +36,6 @@ METADATA = yaml.safe_load(pathlib.Path("charmcraft.yaml").read_text())
 APP_NAME = METADATA["name"]
 
 
-@pytest.mark.smoke
 @pytest.mark.juju_setup
 def test_deploy(charm: pathlib.Path, juju: jubilant.Juju):
     """Deploy the charm under test.
@@ -52,14 +51,12 @@ def test_deploy(charm: pathlib.Path, juju: jubilant.Juju):
     juju.wait(jubilant.all_blocked)
 
 
-@pytest.mark.smoke
 def test_workload_version_is_set(charm: pathlib.Path, juju: jubilant.Juju):
     """Verify that the workload version has been set."""
     expected_version = "3.0.0"  # Hardcoded for simplicity.
     juju.wait(lambda status: status.apps[APP_NAME].version == expected_version)
 
 
-@pytest.mark.smoke
 @pytest.mark.juju_setup
 def test_database_integration(charm: pathlib.Path, juju: jubilant.Juju):
     """Verify that the charm integrates with the database.
@@ -71,7 +68,6 @@ def test_database_integration(charm: pathlib.Path, juju: jubilant.Juju):
     juju.wait(jubilant.all_active)
 
 
-@pytest.mark.smoke
 def test_app_add_name(charm: pathlib.Path, juju: jubilant.Juju):
     """Verify that our app can add names to the database."""
     unit_ip = juju.status().apps[APP_NAME].units[f"{APP_NAME}/0"].address
