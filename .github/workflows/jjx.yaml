@@ -21,6 +21,6 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - name: Run integration tests
-        run: |
-          touch placeholder.charm
-          uv run --group integration --with jjx pytest tests/integration -v
+        # -d: Run the workload in the background. The exit code matches pytest's exit code.
+        # -e: Request all tests; don't stop if a test connects to the workload and passes.
+        run: uvx jjx -d -e
