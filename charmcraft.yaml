@@ -6,6 +6,14 @@ title: Web Server Demo
 summary: A demo charm that operates a small Python FastAPI server.
 description: |
   This charm demonstrates how to write a Kubernetes charm with Ops.
+links:
+  documentation: https://canonical.com/juju/docs/ops/latest/tutorial/from-zero-to-hero-write-your-first-kubernetes-charm/
+  issues:
+    - https://github.com/canonical/operator/issues
+    - https://github.com/dwilding/fastapi-demo-operator/issues
+  source:
+    - https://github.com/canonical/operator/tree/main/examples/k8s-5-observe
+    - https://github.com/dwilding/fastapi-demo-operator
 
 # Documentation:
 # https://documentation.ubuntu.com/charmcraft/stable/howto/build-guides/select-platforms/

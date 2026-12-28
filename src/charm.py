@@ -250,6 +250,7 @@ class FastAPIDemoCharm(ops.CharmBase):
         for data in relations.values():
             if not data:
                 continue
+            # charmlint: ignore[logging-in-loop]  # Because the relation is limited to 1 endpoint.
             logger.info("New database endpoint is %s", data["endpoints"])
             host, port = data["endpoints"].split(":")
             db_data = {
